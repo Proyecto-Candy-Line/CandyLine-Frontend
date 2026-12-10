@@ -1,122 +1,59 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'; 
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer } from 'react-toastify';
 
-function App() {
-  const [count, setCount] = useState(0)
+//ADMIN
+import PanelAdmin from "./pages/admin/PanelAdmin.jsx";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+//SELLER
+import PanelSeller from "./pages/seller/PanelSeller.jsx";
 
-      <div className="ticks"></div>
+//LAYOUTS
+import LayoutPublic from "./layouts/LayoutPublic.jsx";
+import LayoutAdmin from "./layouts/LayoutAdmin.jsx";
+import LayoutSeller from "./layouts/LayoutSeller.jsx";
+import LayoutCourier from "./layouts/LayoutCourier.jsx";
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+//PUBLIC
+import PageHome from "./pages/public/PageHome.jsx";
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
+//AUTH
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import ProtectedRoutes from "./pages/auth/ProtectedRoutes.jsx";
+import Dashboard from "./pages/auth/Dashboard.jsx";
+import Login from "./pages/auth/Login.jsx";
 
-export default App
+const App = () => {
+    return (
+        <Router>
+            <>
+                <ToastContainer />
+                <Routes>
+                    <Route path="/" element={<LayoutPublic />}>
+                        <Route index element={<PageHome />} />
+                        <Route path="/login" element={<Login />} />
+                    </Route>
+                    <Route element={<ProtectedRoutes />}>
+                        <Route path="/admin" element={<LayoutAdmin />}>
+                            <Route index element={<Dashboard />} />
+                            <Route path="panel" element={<PanelAdmin />} />
+                            <Route path="info" element={<Dashboard />} />
+                            <Route path="categories" element={<CategoryAll />} />
+                            <Route path="categories/create" element={<CategorStore />} />
+                            <Route path="categories/edit/:id" element={<CategoryUpdate />} />
+                        </Route>
+                        <Route path="/sellers" element={<LayoutSeller />}>
+                            <Route path="panel" element={<PanelSeller />} />
+                        </Route>  
+                        <Route path="/couriers" element={<LayoutCourier />}>
+                            <Route path="panel" element={<PanelCourier />} />
+                        </Route>            
+                    </Route>
+                </Routes>
+            </>
+        </Router>
+    );
+};
+
+export default App;
