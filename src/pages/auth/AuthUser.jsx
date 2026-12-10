@@ -1,0 +1,79 @@
+import React, { useState } from 'react'
+import {useNavigate} from 'react-router-dom'
+
+const AuthUser = () => {
+    const navigate = useNavigate();
+
+    const getToken = () => {
+        const tokenString = sessionStorage.getItem('token');
+        try {
+            return tokenString ? JSON.parse(tokenString) : null; 
+        } catch (error) {
+            return tokenString; 
+        }
+    };
+
+    const getRole = () => {
+        const roleString = sessionStorage.getItem('role');
+        try {
+            return roleString ? JSON.parse(roleString) : null; 
+        } catch (error) {
+            return roleString?.replace(/"/g, ''); 
+        }
+    };
+
+    const getUser = () => {
+        let roleString 
+        try {
+            console.log("Obteniendo rol desde sessionStorage...", sessionStorage.getItem('role'));
+            roleString = JSON.parse(sessionStorage.getItem('user'));
+            console.log("Rol obtenido de sessionStorage:", roleString);
+            return roleString;
+        } catch (error) {
+            console.error("Error al parsear el rol desde sessionStorage:", error);
+            return roleString;
+        }
+    };
+    
+    const [token, setToken] = useState();
+    const [user, setUser] = useState();
+    const [role, setRole] = useState();
+
+    const saveToken = (token, user, role) => {
+        sessionStorage.setItem('token', token)
+        sessionStorage.setItem('user', JSON.stringify(user))
+        sessionStorage.setItem('role', role)
+
+        setToken(token)
+        setUser(user)
+        setRole(role)
+
+        console.log("Rol del usuario:", role);
+        if(role === "administrador")
+            navigate('/admin/info')
+        if(role === "vendedor")
+            navigate('/seller/info')
+        if(role === "mensajero")
+            navigate('/courier/info')
+    }
+
+    const getLogout = () => {
+        sessionStorage.clear()
+        navigate('/login')
+    }
+
+    return {
+        setToken,
+        saveToken,
+        token,
+        user,
+        role,
+        getToken,
+        getUser,
+        getRole,
+        getLogout
+    }
+}
+
+export default AuthUser
+
